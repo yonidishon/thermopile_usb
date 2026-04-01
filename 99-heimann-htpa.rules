@@ -1,0 +1,3 @@
+# Heimann Sensor USB HTPAd Application Set
+# Install: sudo cp 99-heimann-htpa.rules /etc/udev/rules.d/ && sudo udevadm control --reload-rules && sudo udevadm trigger
+SUBSYSTEM=="usb", ATTR{idVendor}=="32a7", ATTR{idProduct}=="0003", MODE="0666", GROUP="plugdev"
