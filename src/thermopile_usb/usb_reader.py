@@ -154,6 +154,16 @@ class USBLiveReader:
         dev.set_configuration()
         usb.util.claim_interface(dev, 0)
 
+        # On Windows, set_configuration() with the already-active configuration
+        # does not reset endpoint halt state from previous sessions.  Clear both
+        # bulk pipes explicitly so stale halts from a prior run don't cause
+        # immediate timeouts on the first transfer.
+        for ep in (_EP_OUT, _EP_IN):
+            try:
+                dev.clear_halt(ep)
+            except Exception:
+                pass
+
         self._dev = dev
         self._usb_util = usb.util
 
