@@ -29,8 +29,8 @@ Sensor geometry is auto-detected from the USB frame size at runtime.
 pip install thermopile_usb-<version>-<platform>.whl
 ```
 
-Dependencies: `numpy`, `pyusb`. The `libusb` native library must also be
-present - see platform-specific setup below.
+Dependencies: `numpy`, `pyusb`. On Windows, `libusb` is bundled in the wheel.
+On Linux, install `libusb-1.0-0` via your system package manager.
 
 ---
 
@@ -65,18 +65,15 @@ uv pip install thermopile_usb-<version>-linux_x86_64.whl
 ### Requirements
 
 - Python 3.11+
-- Microsoft Visual C++ Redistributable (usually already present)
-- `libusb-1.0.dll` version 1.0.24 or later
 - WinUSB driver for the sensor installed via Zadig
 
-### Step 1 - install libusb
+`libusb-1.0.dll` is bundled inside the wheel and does not need to be
+installed separately.  If you encounter a `NoBackendError` on import, see
+the [libusb releases page](https://github.com/libusb/libusb/releases) and
+place `VS2019\MS64\dll\libusb-1.0.dll` in your Python environment's
+`Scripts\` folder as a fallback.
 
-Download the latest `libusb-X.X.XX-binaries.7z` from the
-[libusb releases page](https://github.com/libusb/libusb/releases).
-Extract and copy `VS2019\MS64\dll\libusb-1.0.dll` into your Python
-environment's `Scripts\` folder (e.g. `C:\venvs\thermopile_usb_venv\Scripts\`).
-
-### Step 2 - install the WinUSB driver via Zadig
+### Step 1 - install the WinUSB driver via Zadig
 
 1. Plug in the sensor
 2. Download and run [Zadig](https://zadig.akeo.ie/) **as administrator**
