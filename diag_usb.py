@@ -39,6 +39,26 @@ try:
 except Exception as e:
     print(f"  get_active_configuration error: {e}")
 
+# --- dev.reset() (software replug - resets device and VMware pipe state) ---
+import time
+print("\n--- dev.reset() ---")
+try:
+    dev.reset()
+    print("OK: device reset issued, waiting 1 s for re-enumeration ...")
+    time.sleep(1.0)
+except usb.core.USBError as e:
+    print(f"USBError: {e}")
+except Exception as e:
+    print(f"ERROR: {e}")
+
+# Re-find the device - reset may invalidate the handle
+print("\n--- re-find device after reset ---")
+dev = usb.core.find(idVendor=VID, idProduct=PID)
+if dev is None:
+    print("FAIL: device not found after reset")
+    raise SystemExit(1)
+print("OK")
+
 # --- set_configuration ---
 print("\n--- set_configuration ---")
 try:
@@ -59,7 +79,7 @@ except usb.core.USBError as e:
 except Exception as e:
     print(f"ERROR: {e}")
 
-# --- clear halt (Windows: set_configuration with same config does not reset endpoints) ---
+# --- clear halt ---
 print("\n--- clear_halt EP 0x01 and EP 0x81 ---")
 for ep in (0x01, 0x81):
     try:
@@ -81,7 +101,6 @@ except Exception as e:
     print(f"ERROR: {e}")
 
 # --- flush stale IN data (mirrors _loop startup) ---
-import time
 print("\n--- sleep 0.1 s then flush stale IN data ---")
 time.sleep(0.1)
 flushed = 0
